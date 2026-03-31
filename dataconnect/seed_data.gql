@@ -1,0 +1,78 @@
+mutation SeedDemoData @transaction @auth(level: PUBLIC, insecureReason: "This is seed data intended for public access during development.") {
+  user1: user_insert(data: {
+    id: "e4d7c0e0-1b1e-4b0f-8c3a-0e0a1e0b0c0d",
+    username: "johndoe",
+    email: "john.doe@example.com",
+    createdAt: "2023-10-26T10:00:00Z",
+    userType: "regular",
+    bio: "Passionate developer and community enthusiast.",
+    profilePictureUrl: "https://example.com/johndoe.jpg",
+    websiteUrl: "https://johndoe.dev"
+  })
+  user2: user_insert(data: {
+    id: "f3c8b2a1-2d3c-4e5f-6a7b-8c9d0e1f2a3b",
+    username: "janedoe",
+    email: "jane.doe@example.com",
+    createdAt: "2023-10-26T10:05:00Z",
+    userType: "creator",
+    bio: "Content creator focused on tech and open source.",
+    profilePictureUrl: "https://example.com/janedoe.jpg",
+    websiteUrl: "https://janedoe.tech"
+  })
+  community1: community_insert(data: {
+    id: "a1b2c3d4-e5f6-7890-1234-567890abcdef",
+    name: "Firebase Developers",
+    description: "A community for Firebase developers to share knowledge and projects.",
+    createdAt: "2023-10-26T10:10:00Z",
+    visibility: "public",
+    logoUrl: "https://example.com/firebase_logo.png",
+    coverImageUrl: "https://example.com/firebase_cover.jpg",
+    creatorId: "e4d7c0e0-1b1e-4b0f-8c3a-0e0a1e0b0c0d"
+  })
+  community2: community_insert(data: {
+    id: "b2c3d4e5-f6a7-8901-2345-67890abcdef0",
+    name: "Open Source Enthusiasts",
+    description: "Discussing all things open source.",
+    createdAt: "2023-10-26T10:15:00Z",
+    visibility: "public",
+    logoUrl: "https://example.com/os_logo.png",
+    coverImageUrl: "https://example.com/os_cover.jpg",
+    creatorId: "f3c8b2a1-2d3c-4e5f-6a7b-8c9d0e1f2a3b"
+  })
+  post1: post_insert(data: {
+    id: "1a2b3c4d-5e6f-7890-1234-567890abcdef",
+    content: "Excited to share my new Firebase project!",
+    createdAt: "2023-10-26T10:20:00Z",
+    postType: "announcement",
+    mediaUrl: "https://example.com/firebase_project.png",
+    authorId: "e4d7c0e0-1b1e-4b0f-8c3a-0e0a1e0b0c0d",
+    communityId: "a1b2c3d4-e5f6-7890-1234-567890abcdef"
+  })
+  post2: post_insert(data: {
+    id: "2b3c4d5e-6f7a-8901-2345-67890abcdef0",
+    content: "Just contributed to my first open source project!",
+    createdAt: "2023-10-26T10:25:00Z",
+    postType: "discussion",
+    authorId: "f3c8b2a1-2d3c-4e5f-6a7b-8c9d0e1f2a3b",
+    communityId: "b2c3d4e5-f6a7-8901-2345-67890abcdef0"
+  })
+  comment1: comment_insert(data: {
+    id: "3c4d5e6f-7a8b-9012-3456-7890abcdef01",
+    text: "This is awesome, John! Keep up the great work.",
+    createdAt: "2023-10-26T10:30:00Z",
+    authorId: "f3c8b2a1-2d3c-4e5f-6a7b-8c9d0e1f2a3b",
+    postId: "1a2b3c4d-5e6f-7890-1234-567890abcdef"
+  })
+  follow1: follow_insert(data: {
+    followerId: "e4d7c0e0-1b1e-4b0f-8c3a-0e0a1e0b0c0d",
+    followedUserId: "f3c8b2a1-2d3c-4e5f-6a7b-8c9d0e1f2a3b"
+  })
+  communityFollow1: communityFollow_insert(data: {
+    userId: "e4d7c0e0-1b1e-4b0f-8c3a-0e0a1e0b0c0d",
+    communityId: "a1b2c3d4-e5f6-7890-1234-567890abcdef"
+  })
+  communityMembership1: communityMembership_insert(data: {
+    userId: "e4d7c0e0-1b1e-4b0f-8c3a-0e0a1e0b0c0d",
+    communityId: "a1b2c3d4-e5f6-7890-1234-567890abcdef"
+  })
+}

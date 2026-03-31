@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1082389144980",
+    "project_id": "jocy-32b6a",
+    "storage_bucket": "jocy-32b6a.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1082389144980:android:1c3436f20eff8bd4315b81",
+        "android_client_info": {
+          "package_name": "com.example.jocy"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCKp56JBRJg60LnFodLgECBhEjtoBc7ybE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

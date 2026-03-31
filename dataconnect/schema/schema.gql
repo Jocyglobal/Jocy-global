@@ -1,0 +1,67 @@
+type User @table {
+  username: String!
+  email: String!
+  createdAt: Timestamp!
+  userType: String!
+  bio: String
+  profilePictureUrl: String
+  websiteUrl: String
+}
+
+type Community @table {
+  name: String!
+  description: String!
+  createdAt: Timestamp!
+  visibility: String!
+  logoUrl: String
+  coverImageUrl: String
+  creator: User
+}
+
+type Post @table {
+  content: String!
+  createdAt: Timestamp!
+  postType: String!
+  mediaUrl: String
+  author: User
+  community: Community
+}
+
+type Comment @table {
+  text: String!
+  createdAt: Timestamp!
+  author: User
+  post: Post
+}
+
+type Project @table {
+  title: String!
+  description: String!
+  createdAt: Timestamp!
+  projectUrl: String
+  thumbnailUrl: String
+  status: String
+  owner: User
+}
+
+type CommunityMembership @table(key: ["user", "community"]) {
+  user: User!
+  community: Community!
+}
+
+type Follow @table(key: ["follower", "followedUser"]) {
+  follower: User!
+  followedUser: User!
+}
+
+type CommunityFollow @table(key: ["user", "community"]) {
+  user: User!
+  community: Community!
+}
+
+type DirectMessage @table {
+  sender: User!
+  receiver: User!
+  content: String!
+  createdAt: Timestamp!
+}

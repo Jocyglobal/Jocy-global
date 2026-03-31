@@ -1,0 +1,42 @@
+query AllPublicCommunities @auth(level: PUBLIC, insecureReason: "This operation is safe to expose to the public as it only fetches public communities.") {
+  communities(where: {visibility: {eq: "public"}}) {
+    id
+    name
+    description
+    logoUrl
+    coverImageUrl
+  }
+}
+
+mutation CreateNewUser($username: String!, $email: String!, $userType: String!) @auth(level: PUBLIC, insecureReason: "This operation is safe to expose to the public as it creates a new user, which is a common public action.") {
+  user_insert(data: {
+    username: $username,
+    email: $email,
+    userType: $userType,
+    createdAt_expr: "request.time"
+  }) {
+    id
+  }
+}
+
+query MyPosts @auth(level: USER, insecureReason: "This operation is safe to expose to all logged in users as it only retrieves posts by the authenticated user.") {
+  posts(where: {authorId: {eq_expr: "auth.uid"}}) {
+    id
+    content
+    createdAt
+    community {
+      name
+    }
+  }
+}
+
+mutation SendDirectMessage($receiverId: UUID!, $content: String!) @auth(level: USER, insecureReason: "This operation is safe to expose to all logged in users as messages are sent by the authenticated user.") {
+  directMessage_insert(data: {
+    senderId_expr: "auth.uid",
+    receiverId: $receiverId,
+    content: $content,
+    createdAt_expr: "request.time"
+  }) {
+    id
+  }
+}
